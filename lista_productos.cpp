@@ -1,3 +1,46 @@
+
+#include <iostream>
+using namespace std;
+
+struct Producto {
+	int codigo;
+	string nombre;
+	double precio;
+};
+
+struct Nodo {
+	Nodo *siguiente;
+	Producto p;
+};
+
+
+void BorrarElementos(Nodo *n) {
+	while(n!=nullptr) {
+		Nodo*temp=n;
+		n=n->siguiente;
+		delete temp;
+		temp=nullptr;
+	}
+}
+void RecorrerLista(Nodo *n) {
+	while(n!=nullptr) {
+		cout<<"Codigo: "<<n->p.codigo<<endl;
+		cout<<"Nombre: "<<n->p.nombre<<endl;
+		cout<<"Precio: "<<n->p.precio<<endl;
+		n=n->siguiente;
+	}
+}
+
+int Acumulado(Nodo*n) {
+	int acc=0;
+	while(n!=nullptr) {
+		acc+=n->p.precio;
+		n=n->siguiente;
+	}
+	return acc;
+}
+
+
 int main()
 {
 	int s=0;
@@ -12,24 +55,24 @@ int main()
 		cin>>s;
 		if(s==1) {
 			cout<<"Ingresa los valores del producto"<<endl;
-			int id;
-			string nombre;
-			double precio;
+			int id=0;
+			string nombre="";
+			double precio=0.0;
 			cin>>id;
 			cin>>nombre;
 			cin>>precio;
-			Producto pro;
-			pro.codigo=id;
-			pro.nombre=nombre;
-			pro.precio=precio;
+			Producto pro={id,nombre,precio};
 			Nodo*newNodo=new Nodo();
-			tail->siguiente=newNodo;
 			newNodo->siguiente=nullptr;
 			newNodo->p=pro;
-			if(head==nullptr) {
+			if(tail==nullptr || head==nullptr){
+			    tail=newNodo;
 				head=newNodo;
+			    continue;
 			}
+			tail->siguiente=newNodo;
 			tail=newNodo;
+			
 		}
 		if(s==2) {
 			RecorrerLista(head);
