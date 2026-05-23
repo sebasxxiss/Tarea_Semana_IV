@@ -24,6 +24,7 @@ void BorrarElementos(Nodo *n) {
 }
 void RecorrerLista(Nodo *n) {
 	while(n!=nullptr) {
+		cout<<"Sebastián Rodas Melgar"<<endl;
 		cout<<"Codigo: "<<n->p.codigo<<endl;
 		cout<<"Nombre: "<<n->p.nombre<<endl;
 		cout<<"Precio: "<<n->p.precio<<endl;
